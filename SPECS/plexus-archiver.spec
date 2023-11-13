@@ -30,7 +30,7 @@
 
 Name:           plexus-archiver
 Version:        2.4.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Epoch:          0
 Summary:        Plexus Archiver Component
 License:        ASL 2.0
@@ -38,6 +38,7 @@ URL:            http://plexus.codehaus.org/plexus-components/plexus-archiver/
 Source0:        https://github.com/sonatype/%{name}/archive/%{name}-%{version}.tar.gz
 
 Patch0:         0001-fix-fail-when-trying-to-extract-outside-of-dest-dir.patch
+Patch1:         0002-CVE-2023-37460-Avoid-override-target-symlink-by-stan.patch
 
 BuildArch:      noarch
 
@@ -67,6 +68,7 @@ Javadoc for %{name}.
 %prep
 %setup -q -n %{name}-%{name}-%{version}
 %patch0 -p1
+%patch1 -p1
 %mvn_file :%{name} plexus/archiver
 
 %build
@@ -82,6 +84,10 @@ Javadoc for %{name}.
 %doc LICENSE
 
 %changelog
+* Fri Oct 13 2023 Marian Koncek <mkoncek@redhat.com> - 0:2.4.2-6
+- Avoid override target symlink by standard file in AbstractUnArchiver
+- Fixes: CVE-2023-37460
+
 * Fri Jun  1 2018 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:2.4.2-5
 - Fix arbitrary file write vulnerability
 - Resolves: CVE-2018-1002200
